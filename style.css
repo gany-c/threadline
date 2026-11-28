@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #242333;
+  background: #f6f2ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 34rem); margin: 4vh auto; }
+h1 { font-family: Georgia, serif; font-weight: normal; font-size: clamp(3rem, 10vw, 5rem); margin: 0; letter-spacing: -.06em; }
+p { line-height: 1.5; max-width: 48ch; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
+button, select { font: inherit; color: inherit; }
+.toolbar button, select {
+  background: white;
+  border: 1px solid #b8afca;
+  border-radius: .55rem;
+  padding: .48rem .65rem;
+}
+button:enabled, select { cursor: pointer; }
+button:disabled { opacity: .5; }
+:focus-visible { outline: 3px solid #6949bd; outline-offset: 2px; }
+#board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  gap: 3px;
+  padding: 3px;
+  aspect-ratio: 1;
+  border-radius: .6rem;
+  background: #ded5ed;
+  touch-action: none;
+  user-select: none;
+}
+#board button {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: #fff;
+  border: 0;
+  border-radius: .3rem;
+  display: grid;
+  place-items: center;
+}
+#board button.visited { background: #e4f7ef; }
+#line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#line polyline { stroke: #218567; stroke-width: 8; }
+#line .walls { fill: none; stroke: #33254c; stroke-width: 6; stroke-linecap: round; }
+#board button span {
+  position: relative;
+  z-index: 1;
+  background: #33254c;
+  color: white;
+  border-radius: .35rem;
+  min-width: 1.55rem;
+  padding: .16rem .24rem;
+  font-weight: 650;
+}
+#board button:focus-visible { z-index: 2; outline-offset: -3px; }
+.help { font-size: .9rem; color: #524862; }
+
+#board.solved {
+  outline: 2px solid #218567;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #board.solved button {
+    animation: solved-wave 560ms ease-in-out var(--wave-delay);
+  }
+
+  @keyframes solved-wave {
+    0%, 100% { background-color: #e4f7ef; box-shadow: inset 0 0 0 0 transparent; }
+    45% { background-color: #87ddbd; box-shadow: inset 0 0 0 3px #218567; }
+  }
+}

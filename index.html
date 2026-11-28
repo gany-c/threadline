@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threadline</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+  <h1>Threadline</h1>
+  <p>Draw one path through every tile. Start at 1 and visit each number in order, finishing on the last number. Dark bars are walls: the path can't cross them.</p>
+  <div class="toolbar">
+    <label>Board <select id="size"><option value="5">5 × 5</option><option value="6">6 × 6</option><option value="7">7 × 7</option></select></label>
+    <button id="new">New puzzle</button>
+  </div>
+  <div class="toolbar" aria-label="Attempt statistics">
+    <span>Time <span id="timer" role="timer">0:00</span></span>
+    <span>Backtracks <span id="backtracks">0</span></span>
+  </div>
+  <div id="board" role="group" aria-label="Puzzle board">
+    <svg id="line" aria-hidden="true"><path class="walls"/><polyline fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="toolbar">
+    <div id="status" role="status"></div>
+    <div><button id="undo">Undo</button> <button id="reset">Reset</button></div>
+  </div>
+  <p class="help">Drag or tap adjacent tiles. With the board focused, use arrow keys and Enter or Space. Select any tile on your path to rewind.</p>
+</main>
+</body>
+</html>
